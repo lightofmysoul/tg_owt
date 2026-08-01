@@ -13,6 +13,7 @@
 
 #include "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -42,7 +43,7 @@ void Vp9FrameBufferPool::Vp9FrameBuffer::SetSize(size_t size) {
   data_.SetSize(size);
   // libvpx requires the frame buffer callback to zero the memory it hands out.
   if (size > old_size) {
-    absl::c_fill(std::span(data_).subspan(old_size), 0);
+    std::ranges::fill(std::span(data_).subspan(old_size), 0);
   }
 }
 
